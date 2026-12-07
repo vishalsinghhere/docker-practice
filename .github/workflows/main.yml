@@ -5,7 +5,20 @@ on:
     branches: [main]
 
 jobs:
+  code-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Install Linter
+        run: pip install ruff
+
+      - name: Check Python code for linting
+        run: ruff check .
+    
   build-and-push:
+    needs: code-lint
     runs-on: ubuntu-latest
     steps:
       - name: checkout code
